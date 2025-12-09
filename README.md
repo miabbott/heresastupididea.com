@@ -67,4 +67,4 @@ To add more ideas:
 
 ## License
 
-All rights reserved.
+MIT License - see [LICENSE](LICENSE) file for details.
