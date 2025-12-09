@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here's a Stupid Idea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .idea-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .idea-text {
+            font-size: 1.5rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .idea-text {
+                font-size: 1.2rem;
+            }
+        }
+
+        .idea-placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        button {
+            background: #fff;
+            color: #667eea;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Here's a Stupid Idea</h1>
+
+        <div class="idea-box">
+            <p class="idea-text idea-placeholder">Click the button for a stupid idea...</p>
+        </div>
+
+        <button onclick="generateIdea()">Generate Stupid Idea</button>
+
+        <footer>
+            <p>All ideas are certified 100% stupid</p>
+        </footer>
+    </div>
+
+    <script>
+        // Hand-crafted stupid ideas
+        const curatedIdeas = [
+            "A restaurant where all the food is shaped like tiny furniture",
+            "Shoes with built-in bubble wrap on the soles for constant popping",
+            "A social media platform exclusively for posting pictures of receipts",
+            "Inflatable dartboard for safety-conscious dart enthusiasts",
+            "A gym membership that only works during full moons",
+            "Edible post-it notes in various flavors",
+            "A streaming service that only shows the credits of movies",
+            "Sunglasses for your knees to prevent knee sunburn",
+            "A dating app that matches people based on their grocery store receipts",
+            "Waterproof tea bags for underwater tea parties",
+            "A keyboard where every key types the letter 'Q'",
+            "Socks with individual compartments for each toe hair",
+            "A pillow that plays elevator music when you lay on it",
+            "Transparent highlighters for invisible studying",
+            "A phone case made entirely of soap for easy cleaning",
+            "Reverse umbrella that collects rain instead of blocking it",
+            "A microwave that only heats food to room temperature",
+            "Books with blank pages for people who enjoy the smell but not the reading",
+            "A calendar that only shows Wednesdays",
+            "Gloves with built-in pencil sharpeners on each fingertip",
+            "A coffee maker that turns coffee back into beans",
+            "Mirrors that only show you from the neck down",
+            "Headphones that play other people's thoughts instead of music",
+            "A toaster that untoasts bread back to its original softness",
+            "Sticky notes that lose their stickiness immediately after application",
+            "A treadmill that moves backwards so you never make progress",
+            "Ice cubes that heat up your drink",
+            "A lamp that produces darkness instead of light",
+            "Edible clothing for emergency snacks",
+            "A smoke detector that celebrates when it detects smoke",
+            "Glasses that make everything look slightly to the left",
+            "A doorbell that rings inside your head",
+            "Flavored dental floss: now in anchovy and dirt flavors",
+            "A selfie stick for taking pictures of other people",
+            "A car horn that plays compliments to other drivers",
+            "Socks that automatically become mismatched in the dryer",
+            "A remote control for your remote control",
+            "Paint that becomes invisible after it dries",
+            "A watch that only tells you what time it isn't",
+            "Headphones that only play the bass line of any song",
+            "A flashlight that only works in broad daylight",
+            "Edible napkins that taste like the food you're eating",
+            "A GPS that only gives directions to places you've already been",
+            "Soundproof headphones that amplify all sounds",
+            "A diary that automatically deletes everything you write",
+            "Shoes that tie themselves into knots randomly",
+            "A phone charger that drains your battery faster",
+            "Sunscreen that makes you more susceptible to sunburn",
+            "A fan that blows hot air only",
+            "Bluetooth-enabled rocks for the modern stone collector",
+            "A refrigerator that compliments your food as it spoils",
+            "Jeans with pockets that have holes in the bottom",
+            "A pen that writes in invisible ink but you can't read it either",
+            "Headphones that swap the left and right audio channels randomly",
+            "A plant that wilts when you water it and thrives when you ignore it",
+            "Eyeglasses that show you the world in standard definition",
+            "A keyboard that autocorrects to make everything sound pretentious",
+            "Bread that slices itself at random angles",
+            "A scale that shows your weight in feelings instead of numbers",
+            "An alarm clock that wakes up everyone except you",
+            "A map that's always upside down",
+            "Shoes with shoelaces that tie themselves to other people's shoes",
+            "A coffee mug that judges your life choices",
+            "Headphones that play a commentary track for your own life",
+            "A fitness tracker that counts steps backwards",
+            "An oven mitt that conducts heat better than bare hands",
+            "A bookmark that loses your place in the book",
+            "An eraser that makes pencil marks permanent",
+            "A hammock made of sandpaper",
+            "A snow globe of your daily commute",
+            "Transparent windows for your wallet so everyone can see you're broke",
+            "A motivational poster that just says 'meh'",
+            "An infinity pool that's actually just a puddle",
+            "Fortune cookies that tell you your embarrassing past",
+            "A newspaper that only reports on things that didn't happen",
+            "Cologne that smells like expired milk",
+            "A calculator that only does incorrect math",
+            "Wireless charging cables",
+            "An app that unorganizes your files",
+            "A thermostat that sets itself to the most uncomfortable temperature",
+            "Scratch-and-sniff wallpaper in wet dog scent",
+            "Elevator music for your stairs"
+        ];
+
+        // Template system for generating ideas
+        const templates = [
+            {
+                pattern: "A [ADJECTIVE] [NOUN] that [VERB] when you [ACTION]",
+                adjective: ["bluetooth-enabled", "artisanal", "reverse-engineered", "gluten-free", "WiFi-connected", "subscription-based", "AI-powered", "organic", "vintage", "minimalist"],
+                noun: ["spatula", "lampshade", "doorknob", "stapler", "fork", "paperclip", "ruler", "sponge", "coaster", "shoelace"],
+                verb: ["screams", "vibrates", "glows", "deflates", "multiplies", "levitates", "sings opera", "dispenses confetti", "apologizes", "judges you"],
+                action: ["sneeze", "blink", "yawn", "hiccup", "think about pizza", "check your phone", "breathe", "laugh", "cry", "exist"]
+            },
+            {
+                pattern: "[ACTIVITY] but exclusively for [TARGET]",
+                activity: ["A dating app", "A fitness program", "A cooking class", "A book club", "A meditation retreat", "A gaming tournament", "An escape room", "A speed dating event", "A concert series", "A film festival"],
+                target: ["people who hate dating", "couch potatoes", "people who can't cook", "people who don't read", "anxious people", "people who lose", "claustrophobic people", "people who are always late", "deaf people", "blind people"]
+            },
+            {
+                pattern: "An app that [ACTION1] your [THING] and [ACTION2]",
+                action1: ["rates", "judges", "photographs", "measures", "counts", "tracks", "analyzes", "criticizes", "celebrates", "ignores"],
+                thing: ["bad decisions", "regrets", "excuses", "procrastination", "awkward moments", "missed opportunities", "embarrassing memories", "weird thoughts", "secrets", "lies"],
+                action2: ["shares them with your mom", "posts them on LinkedIn", "sends them to your boss", "broadcasts them to strangers", "archives them forever", "emails them to your ex", "prints them on billboards", "turns them into a podcast", "makes NFTs out of them", "tattoos them on volunteers"]
+            },
+            {
+                pattern: "A [PLACE] where everything is made of [MATERIAL]",
+                place: ["restaurant", "hotel", "gym", "library", "hospital", "school", "office", "spa", "nightclub", "museum"],
+                material: ["jello", "cardboard", "bubble wrap", "cheese", "rubber", "ice", "velcro", "foam", "cotton candy", "pasta"]
+            },
+            {
+                pattern: "[PRODUCT] designed for people who [CHARACTERISTIC]",
+                product: ["Running shoes", "A pillow", "A laptop", "Sunglasses", "A backpack", "A water bottle", "A jacket", "Headphones", "A watch", "A chair"],
+                characteristic: ["never run", "don't sleep", "hate technology", "live in darkness", "never leave home", "hate water", "live in the tropics", "prefer silence", "ignore time", "stand all day"]
+            },
+            {
+                pattern: "A [DURATION] subscription to [SERVICE]",
+                duration: ["lifetime", "minute-by-minute", "hourly", "annual", "one-time", "eternal", "sporadic", "inconsistent", "surprise", "reluctant"],
+                service: ["receiving junk mail", "being ignored", "bad advice", "cold calls", "spam emails", "robocalls", "awkward silences", "disappointing news", "unnecessary updates", "pointless notifications"]
+            },
+            {
+                pattern: "Like [THING1] but for [THING2]",
+                thing1: ["Uber", "Tinder", "Instagram", "YouTube", "Spotify", "Netflix", "LinkedIn", "TikTok", "Amazon", "Airbnb"],
+                thing2: ["rocks", "lint", "dust bunnies", "expired coupons", "broken pencils", "lost socks", "old receipts", "dead batteries", "bread crumbs", "pocket change"]
+            },
+            {
+                pattern: "A machine that converts [INPUT] into [OUTPUT]",
+                input: ["your hopes", "good moods", "productivity", "motivation", "confidence", "free time", "savings", "energy", "optimism", "willpower"],
+                output: ["disappointment", "existential dread", "procrastination", "regret", "self-doubt", "wasted hours", "debt", "fatigue", "cynicism", "bad habits"]
+            },
+            {
+                pattern: "An annual festival celebrating [CELEBRATION]",
+                celebration: ["things you forgot to do", "missed deadlines", "failed New Year's resolutions", "unopened emails", "ignored messages", "broken promises", "abandoned hobbies", "unwatched Netflix shows", "unread books", "expired groceries"]
+            },
+            {
+                pattern: "A [PROFESSIONAL] who only works with [CLIENT]",
+                professional: ["therapist", "lawyer", "accountant", "personal trainer", "nutritionist", "life coach", "stylist", "architect", "consultant", "tutor"],
+                client: ["people who don't have problems", "criminals", "people who don't pay taxes", "people who never exercise", "people who only eat junk food", "people who have it all figured out", "people with no fashion sense and no desire to improve", "people who live in tents", "people who ignore advice", "people who know everything"]
+            },
+            {
+                pattern: "A class teaching you how to [SKILL] worse",
+                skill: ["cook", "drive", "communicate", "dance", "sing", "write", "paint", "exercise", "meditate", "sleep"]
+            },
+            {
+                pattern: "A robot that [ACTION] but only when [CONDITION]",
+                action: ["does your laundry", "makes coffee", "cleans your house", "walks your dog", "waters your plants", "answers emails", "cooks dinner", "pays your bills", "organizes your closet", "takes out trash"],
+                condition: ["you don't need it to", "you're trying to do it yourself", "you're on vacation", "it's already done", "you're asleep", "nobody's watching", "it would be inconvenient", "you forgot about it", "you're in a hurry", "it's too late"]
+            },
+            {
+                pattern: "Social media for sharing [CONTENT]",
+                content: ["your grocery lists", "parking spot locations", "pictures of dirt", "receipts", "error messages", "loading screens", "blank documents", "closed signs", "empty containers", "dead batteries"]
+            },
+            {
+                pattern: "A [VEHICLE] powered entirely by [FUEL]",
+                vehicle: ["car", "plane", "boat", "train", "skateboard", "bicycle", "scooter", "helicopter", "submarine", "rocket"],
+                fuel: ["compliments", "regret", "sarcasm", "awkwardness", "passive aggression", "embarrassment", "procrastination", "anxiety", "nostalgia", "cringe"]
+            },
+            {
+                pattern: "An insurance policy that covers [COVERAGE]",
+                coverage: ["bad haircuts", "awkward silences", "regrettable texts", "embarrassing moments", "cringe memories", "poor life choices", "forgotten names", "bad jokes", "failed small talk", "accidental replies-all"]
+            },
+            {
+                pattern: "A theme park ride that simulates [EXPERIENCE]",
+                experience: ["waiting in line at the DMV", "being stuck in traffic", "attending a boring meeting", "watching paint dry", "reading terms and conditions", "being on hold with customer service", "waiting for a webpage to load", "sitting in a waiting room", "listening to elevator music", "watching a progress bar"]
+            },
+            {
+                pattern: "A smart home device that [FUNCTION] at the worst possible time",
+                function: ["locks all doors", "turns off all lights", "blasts music", "sets off alarms", "opens all windows", "adjusts thermostat to extreme temperature", "starts the vacuum", "opens the garage", "turns on all faucets", "activates the sprinklers"]
+            },
+            {
+                pattern: "A [TYPE] cookbook with only recipes for [FOOD]",
+                type: ["gourmet", "five-star", "Michelin-rated", "professional chef's", "artisanal", "award-winning", "celebrity chef", "masterclass", "exclusive", "premium"],
+                food: ["cereal", "toast", "ice cubes", "boiling water", "microwaved leftovers", "instant ramen", "frozen dinners", "vending machine snacks", "fast food", "things you burnt"]
+            },
+            {
+                pattern: "A streaming platform that only has [CONTENT]",
+                content: ["commercials", "buffering screens", "error messages", "coming soon trailers", "behind-the-scenes of shows you've never heard of", "episodes you've already seen", "the last 5 minutes of every movie", "video essays about shows not on the platform", "content that expired yesterday", "shows that were canceled after one episode"]
+            },
+            {
+                pattern: "A luxury [ITEM] that costs $10,000 but [FLAW]",
+                item: ["pen", "water bottle", "candle", "T-shirt", "keychain", "paperweight", "bookmark", "rubber band", "paper clip", "eraser"],
+                flaw: ["doesn't work", "breaks immediately", "is invisible", "only works once", "makes things worse", "is exactly the same as the $1 version", "disappears after a week", "only works on Tuesdays", "requires a $5,000 monthly subscription", "needs to be replaced daily"]
+            }
+        ];
+
+        function getRandomElement(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function generateTemplateIdea() {
+            const template = getRandomElement(templates);
+            let idea = template.pattern;
+
+            // Replace all placeholders in the pattern
+            const placeholders = idea.match(/\[([A-Z0-9_]+)\]/g);
+            if (placeholders) {
+                placeholders.forEach(placeholder => {
+                    const key = placeholder.slice(1, -1).toLowerCase();
+                    if (template[key]) {
+                        const replacement = getRandomElement(template[key]);
+                        idea = idea.replace(placeholder, replacement);
+                    }
+                });
+            }
+
+            return idea;
+        }
+
+        function generateIdea() {
+            const ideaText = document.querySelector('.idea-text');
+
+            // 60% curated ideas, 40% template-generated
+            const useTemplate = Math.random() > 0.6;
+
+            let idea;
+            if (useTemplate) {
+                idea = generateTemplateIdea();
+            } else {
+                idea = getRandomElement(curatedIdeas);
+            }
+
+            // Add animation
+            ideaText.style.opacity = '0';
+            setTimeout(() => {
+                ideaText.textContent = idea;
+                ideaText.className = 'idea-text';
+                ideaText.style.opacity = '1';
+            }, 150);
+        }
+
+        // Generate an idea on page load after a short delay
+        window.addEventListener('load', () => {
+            setTimeout(generateIdea, 500);
+        });
+    </script>
+</body>
+</html>
