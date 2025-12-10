@@ -1,4 +1,4 @@
-# heresastupididea.com
+# hereisastupididea.com
 
 A lightweight, fully static web application that generates and displays random stupid ideas.
 
@@ -37,7 +37,7 @@ Simply open `index.html` in any web browser.
 ## File Structure
 
 ```
-heresastupididea.com/
+hereisastupididea.com/
 ├── index.html    # Complete application (HTML + CSS + JS)
 └── README.md     # This file
 ```
